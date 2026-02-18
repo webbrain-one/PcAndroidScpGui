@@ -5,6 +5,7 @@
 Windows 电脑与 Android（Termux）之间的**高速双向传文件**工具，底层基于 **SSH/SFTP**。
 
 实测在 wifi6 环境下，传输文件速度至少可达理论速度 80%。
+开发者实测，传输5GB大小的文件耗时1m7s
 
 Android 端：Termux 运行 `sshd` 作为服务端
 
