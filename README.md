@@ -175,21 +175,17 @@ tail -n 80 ~/ssh_widget.log
 
 ### Q1：Android 16 下为什么 ADB 写 /data/data/com.termux/... 失败？
 
-这是应用沙盒限制（非 root 下不允许）。所以脚本会 fallback 到 `/sdcard/Download/`，再由 Termux 自己复制进 `~/.shortcuts`.
+这是应用沙盒限制（非 root 下不允许）。所以脚本会 fallback 到 /sdcard/Download/，再由 Termux 自己复制进 ~/.shortcuts.
 
-### Q2：Termux:Widget 点启动脚本后提示 termux-toast: command not found
-
-不需要装 termux-api。本项目脚本已做兼容：没有 termux-api 时自动 echo 输出。
-
-### Q3：termux-setup-storage 提示重建 ~/storage
+### Q2：termux-setup-storage 提示重建 ~/storage
 
 输入 y 即可，它只会重建链接结构，不会删除真实存储文件。
 
-### Q4：Windows 端提示“尚未配对/私钥不存在”
+### Q3：Windows 端提示“尚未配对/私钥不存在”
 
 先点“首次配对”，成功后才会生成私钥并写入手机 authorized_keys。
 
-### Q5：连不上手机
+### Q4：连不上手机
 
 - 确认手机已点 SSH-start.sh，sshd 正在运行
 - 确认手机和电脑在同一 Wi‑Fi
