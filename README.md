@@ -7,6 +7,7 @@ Windows 电脑与 Android（Termux）之间的**高速双向传文件**工具，
 实测在 wifi6 环境下，传输文件速度至少可达理论速度 80%。
 开发者实测，传输5GB大小的文件耗时1m7s
 
+详情视频：https://www.bilibili.com/video/BV1pZZtB8ED5/
 Android 端：Termux 运行 `sshd` 作为服务端
 
 Windows 端：WPF GUI 程序（SSH.NET）作为客户端，提供**配对免密** + **上传/下载**
