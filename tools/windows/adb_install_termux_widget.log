@@ -1,0 +1,18 @@
+============================== 
+[2026/02/19 ÖÜËÄ  4:00:24.51] Start 
+Found script: SSH-Í£Ö¹.sh
+Found script: SSH-Æô¶¯²¢ÏÔÊ¾ĞÅÏ¢.sh
+Using adb: E:\send\pc_windows\platform-tools\adb.exe
+[1/5] Checking device...
+List of devices attached
+91260181022F	device
+
+[2/5] Try pushing to Termux private dir ...
+mkdir: '/data/data/com.termux/files': Permission denied
+adb: error: stat failed when trying to push to /data/data/com.termux/files/home/.shortcuts/SSH-start.sh: Permission denied
+adb: error: stat failed when trying to push to /data/data/com.termux/files/home/.shortcuts/SSH-stop.sh: Permission denied
+[WARN] Push to /data/data/com.termux failed.
+[4/5] Push to /sdcard/Download/ ...
+E:\send\pc_windows\..\android_termux\SSH-å¯åŠ¨å¹¶æ˜¾ç¤ºä¿¡æ¯.sh: 1 file pushed, 0 skipped. 17.8 MB/s (4317 bytes in 0.000s)
+E:\send\pc_windows\..\android_termux\SSH-åœæ­¢.sh: 1 file pushed, 0 skipped. 1.0 MB/s (214 bytes in 0.000s)
+[5/5] Fallback done.

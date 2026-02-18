@@ -1,0 +1,132 @@
+<Window x:Class="PcAndroidScpGui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PcAndroidScpGui"
+        mc:Ignorable="d"
+        Title="PcAndroidScpGui" Height="680" Width="980">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="连接" Grid.Row="0" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="手机 IP" />
+                <TextBox Grid.Row="0" Grid.Column="1" Name="PhoneIpTextBox" Text="" />
+
+                <TextBlock Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" Text="端口" />
+                <TextBox Grid.Row="0" Grid.Column="4" Name="PortTextBox" Text="8022" />
+
+                <TextBlock Grid.Row="0" Grid.Column="6" VerticalAlignment="Center" Text="用户名" />
+                <TextBox Grid.Row="0" Grid.Column="7" Name="UsernameTextBox" Text="" ToolTip="在手机 Termux 里执行 whoami 查看" />
+
+                <Button Grid.Row="0" Grid.Column="9" Name="TestConnectButton" Content="测试连接" Padding="10,4" Click="TestConnectButton_Click" />
+                <Button Grid.Row="0" Grid.Column="10" Name="OpenKnownHostsButton" Content="打开已配对列表" Margin="8,0,0,0" Padding="10,4" Click="OpenKnownHostsButton_Click" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="默认目录" />
+                <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="10" Name="DefaultRemoteDirTextBox" Text="/data/data/com.termux/files/home/storage/shared/Download/" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="首次配对（一次确认 + 仅首次密码）" Grid.Row="1" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="240" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" TextWrapping="Wrap">
+                    说明：首次会读取手机 SSH 主机指纹并让你确认；确认后将把本机生成的公钥写入手机 ~/.ssh/authorized_keys，实现后续免密。
+                </TextBlock>
+
+                <PasswordBox Grid.Row="0" Grid.Column="1" Name="FirstTimePasswordBox" ToolTip="仅首次需要：Termux 的登录密码（passwd 设置）" />
+                <Button Grid.Row="0" Grid.Column="3" Name="PairButton" Content="首次配对" Padding="16,4" Click="PairButton_Click" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="已识别主机指纹" />
+                <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Name="HostFingerprintTextBox" IsReadOnly="True" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="文件传输" Grid.Row="2" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="Bold" Text="电脑 -> 手机（上传到 Download/）" />
+                <TextBlock Grid.Row="0" Grid.Column="2" FontWeight="Bold" Text="手机 -> 电脑（下载到本机 Download/）" />
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+                    <TextBox Width="360" Name="LocalUploadPathTextBox" />
+                    <Button Margin="8,0,0,0" Content="选择文件" Padding="10,4" Click="BrowseUploadButton_Click" />
+                    <Button Margin="8,0,0,0" Content="上传" Padding="16,4" Click="UploadButton_Click" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal">
+                    <TextBox Width="360" Name="RemoteDownloadPathTextBox" Text="" ToolTip="手机端相对路径，例如: test.zip 或子目录/file.txt" />
+                    <Button Margin="8,0,0,0" Content="列出Download/" Padding="10,4" Click="ListRemoteButton_Click" />
+                    <Button Margin="8,0,0,0" Content="下载" Padding="16,4" Click="DownloadButton_Click" />
+                </StackPanel>
+
+                <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ProgressBar Grid.Column="0" Name="TransferProgressBar" Height="18" Minimum="0" Maximum="100" />
+                    <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Name="TransferStatsTextBlock" Text="" />
+                </Grid>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="日志" Grid.Row="4" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBox Grid.Row="0" Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                <Button Grid.Row="1" HorizontalAlignment="Right" Margin="0,10,0,0" Padding="12,4" Content="清空日志" Click="ClearLogButton_Click" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
