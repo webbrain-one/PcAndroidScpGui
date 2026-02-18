@@ -1,13 +1,11 @@
-PcAndroidScpGui（电脑 <-> 安卓）
+**<ins>PcAndroidScpGui（电脑 <-> 安卓）</ins>**
 
 本项目用 SSH/SFTP（同一套底层）实现 Windows 电脑与 Android（Termux）之间双向传文件。
 实测在wifi6环境下，传输文件速度至少可达协议速度80%。
 完整配置教程，小白也能一键传输文件。
 Android 端：Termux 运行 sshd 作为服务端
 Windows 端：WPF GUI 程序（SSH.NET）作为客户端，提供首次配对免密 + 上传/下载
-
-
-目录结构
+<img width="1722" height="1006" alt="screen" src="https://github.com/user-attachments/assets/21fdbc1d-a68f-4639-97af-ee20e663618f" />
 
 tools/windows/
   adb_安装TermuxWidget脚本.bat：一键把手机端脚本推送到手机 Download（Android 16 下会自动 fallback）
@@ -33,10 +31,10 @@ Android（手机端）
 Windows（电脑端）
   Windows 10/11
   .NET SDK（建议 8.0+）
-  ADB（可选）：如果电脑没有 adb，adb_安装TermuxWidget脚本.bat 会自动下载 Google platform-tools（谷歌官方源下载，可能需要adb权限） 到 pc_windows/platform-tools/
+  ADB（可选）：如果电脑没有 adb，adb_安装TermuxWidget脚本.bat 会自动下载并配置（谷歌官方源下载，可能需要科学上网）
 
 
-从 0 开始（推荐流程）
+从 0 开始（配置完成后传输文件从第八步直接开始）
 
 第 0 步：安装 App
   手机上安装：Termux
@@ -106,7 +104,7 @@ tail -n 80 ~/ssh_widget.log
   用户名：手机端 SSH-start.sh 会显示用户名（也可在 Termux 执行 whoami）
   默认目录：/data/data/com.termux/files/home/storage/shared/Download/
 
-然后点击“首次配对”，输入手机端 passwd 设置的密码，按提示确认主机指纹。后续连接无需输入密钥
+然后点击“首次配对”，输入手机端 passwd 设置的密码，按提示确认主机指纹。后续连接无需输入密钥，点击连接测试即可
 
 第 9 步：传输文件
   上传：电脑 -> 手机 Download
