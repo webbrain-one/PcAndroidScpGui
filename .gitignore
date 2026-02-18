@@ -1,0 +1,20 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# User-specific
+**/.vs/
+**/*.user
+**/*.suo
+
+# Logs
+**/*.log
+
+# Local tools / downloads (do not commit)
+/tools/windows/platform-tools/
+/tools/windows/platform-tools.zip
+
+# App data (runtime)
+**/settings.json
+**/known_hosts.txt
+**/id_rsa*
